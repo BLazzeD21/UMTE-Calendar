@@ -4,7 +4,7 @@ import { getCalendarUrl } from "@/config";
 
 import { backup, generateCalendar } from "@/scripts";
 
-import { normalizeCalendarStamps } from "@/utils/ics/normalizeCalendarStamps";
+import { normalizeSubscriptionCalendar } from "@/utils/ics/normalizeSubscriptionCalendar";
 
 import { ClassSchedule, GroupContext } from "@/types";
 
@@ -23,7 +23,7 @@ export const createCalendar = async (
 		return;
 	}
 
-	const content = normalizeCalendarStamps(calendar.toString());
+	const content = normalizeSubscriptionCalendar(calendar.toString());
 	await promises.writeFile(paths.calendar, content, "utf-8");
 
 	log.info(lexicon.log.newCalendarEvents(schedule.length));

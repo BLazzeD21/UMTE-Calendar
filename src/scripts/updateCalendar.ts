@@ -5,7 +5,7 @@ import { CONFIG, getCalendarUrl } from "@/config";
 import { backup } from "@/scripts";
 
 import { compareCalendarsJSON, formatDiffForUser, getFile, hasICSChanges } from "@/utils";
-import { normalizeCalendarStamps } from "@/utils/ics/normalizeCalendarStamps";
+import { normalizeSubscriptionCalendar } from "@/utils/ics/normalizeSubscriptionCalendar";
 
 import { ClassSchedule, GroupContext } from "@/types";
 
@@ -24,9 +24,9 @@ export const updateCalendar = async (
 	const updatedCalendar = await getUpdatedCalendar(existingFile, schedule, log);
 	if (!updatedCalendar) return;
 
-	const updatedContent = normalizeCalendarStamps(updatedCalendar.toString());
-	const hasChanges = hasICSChanges(updatedContent, existingFile);
-	const normalizedExistingContent = normalizeCalendarStamps(existingFile);
+	const updatedContent = normalizeSubscriptionCalendar(updatedCalendar.toString());
+	const normalizedExistingContent = normalizeSubscriptionCalendar(existingFile);
+	const hasChanges = hasICSChanges(updatedContent, normalizedExistingContent);
 
 	if (!hasChanges && normalizedExistingContent === existingFile) {
 		const existingBackup = await getFile(paths.backupActual.path);

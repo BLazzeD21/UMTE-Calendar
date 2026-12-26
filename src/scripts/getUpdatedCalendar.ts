@@ -1,4 +1,4 @@
-import ical, { ICalCalendar, ICalCalendarMethod } from "ical-generator";
+import ical, { ICalCalendar } from "ical-generator";
 
 import { getCurrentCalendarEvents } from "@/scripts";
 
@@ -25,7 +25,6 @@ export const getUpdatedCalendar = async (
 	const calendar: ICalCalendar = ical({
 		name: "UMTE",
 		description: "Class Schedule",
-		method: ICalCalendarMethod.PUBLISH,
 		timezone: "Europe/Moscow",
 	});
 

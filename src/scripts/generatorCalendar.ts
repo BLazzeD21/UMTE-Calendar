@@ -1,4 +1,4 @@
-import ical, { ICalCalendar, ICalCalendarMethod } from "ical-generator";
+import ical, { ICalCalendar } from "ical-generator";
 
 import { prepareEventData, setAlarms } from "@/utils";
 
@@ -8,7 +8,6 @@ export const generateCalendar = async ({ schedule }: CalendarGenerationOptions):
 	const calendar: ICalCalendar = ical({
 		name: "UMTE",
 		description: "Class Schedule",
-		method: ICalCalendarMethod.PUBLISH,
 		timezone: "Europe/Moscow",
 	});
 
