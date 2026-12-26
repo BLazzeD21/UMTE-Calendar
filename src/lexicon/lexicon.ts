@@ -1,3 +1,9 @@
+const scheduleLinks = (calendarUrl?: string) => {
+	const portalLink = '<a href="https://umeos.ru/my/">umeos</a>';
+	const links = calendarUrl ? `${portalLink} • <a href="${calendarUrl}">календарь (ics)</a>` : portalLink;
+	return `📅 <b>${links}</b>`;
+};
+
 export const lexicon = {
 	startMessage:
 		'Привет!👋🏻 Я бот для <b>рассылки уведомлений о изменении расписания</b> на портале <a href="https://umeos.ru/my/">umeos</a>.',
@@ -5,12 +11,11 @@ export const lexicon = {
 	replyMessage:
 		"<u>Я не умею отвечать на сообщения</u>. Всё, что я могу — это <b>присылать уведомления об изменении расписания</b> в топик чата, где я состою 😕. \n\n<tg-spoiler>Если хочешь проверить расписание — зайди на портал университета.</tg-spoiler>",
 
-	message: (body: string, calendarUrl?: string) => {
-		const portalLink = '<a href="https://umeos.ru/my/">umeos</a>';
-		const links = calendarUrl ? `${portalLink} • <a href="${calendarUrl}">календарь (ics)</a>` : portalLink;
+	message: (body: string, calendarUrl?: string) =>
+		`<b>📣 В вашем расписании произошли изменения!</b>\n\n${body}\n\n${scheduleLinks(calendarUrl)}`,
 
-		return `<b>📣 В вашем расписании произошли изменения!</b>\n\n${body}\n\n📅 <b>${links}</b>`;
-	},
+	calendarCreatedMessage: (calendarUrl?: string) =>
+		`<b>📣 Календарь расписания создан!</b>\n\n${scheduleLinks(calendarUrl)}`,
 
 	lengthExceeded: "<i>Изменения очень большие. Посмотрите расписание!</i>\n",
 

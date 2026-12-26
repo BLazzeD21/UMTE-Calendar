@@ -54,7 +54,7 @@ const runGroup = async (group: GroupConfig, bot: TelegramBot | null, createIfMis
 	}
 
 	context.log.warn(lexicon.log.generatingNewCalendar);
-	await createCalendar(schedule, context);
+	await createCalendar(schedule, context, bot);
 };
 
 const runGroups = async (groups: GroupConfig[], bot: TelegramBot | null, createIfMissing: boolean) => {
