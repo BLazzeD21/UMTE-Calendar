@@ -5,6 +5,7 @@ import { CONFIG, getCalendarUrl } from "@/config";
 import { backup } from "@/scripts";
 
 import { compareCalendarsJSON, formatDiffForUser, getFile, hasICSChanges } from "@/utils";
+import { normalizeCalendarStamps } from "@/utils/ics/normalizeCalendarStamps";
 
 import { ClassSchedule, GroupContext } from "@/types";
 
@@ -23,25 +24,28 @@ export const updateCalendar = async (
 	const updatedCalendar = await getUpdatedCalendar(existingFile, schedule, log);
 	if (!updatedCalendar) return;
 
-	const updatedContent = updatedCalendar.toString();
+	const updatedContent = normalizeCalendarStamps(updatedCalendar.toString());
+	const hasChanges = hasICSChanges(updatedContent, existingFile);
+	const normalizedExistingContent = normalizeCalendarStamps(existingFile);
 
-	if (!hasICSChanges(updatedContent, existingFile)) {
+	if (!hasChanges && normalizedExistingContent === existingFile) {
 		const existingBackup = await getFile(paths.backupActual.path);
 
 		if (!existingBackup) {
-			await backup(updatedCalendar, paths, log);
+			await backup(updatedContent, paths, log);
 		}
 
 		log.info(lexicon.log.updateSkipped);
 		return;
 	}
 
-	await promises.writeFile(paths.calendar, updatedContent, "utf-8");
+	const content = hasChanges ? updatedContent : normalizedExistingContent;
+	await promises.writeFile(paths.calendar, content, "utf-8");
 	log.info(lexicon.log.successfullyUpdated);
 
-	await backup(updatedCalendar, paths, log);
+	await backup(content, paths, log);
 
-	if (bot && group.chatId) {
+	if (hasChanges && bot && group.chatId) {
 		const diffJSON = compareCalendarsJSON(existingFile, updatedContent);
 		const changes = formatDiffForUser(JSON.parse(diffJSON));
 

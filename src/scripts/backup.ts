@@ -1,15 +1,12 @@
 import { existsSync, promises } from "fs";
-import { ICalCalendar } from "ical-generator";
 import path from "path";
 
 import { GroupLogger, GroupPaths } from "@/types";
 
 import { lexicon } from "@/lexicon";
 
-export const backup = async (calendar: ICalCalendar, paths: GroupPaths, log: GroupLogger): Promise<void> => {
+export const backup = async (calendarContent: string, paths: GroupPaths, log: GroupLogger): Promise<void> => {
 	try {
-		const calendarContent = calendar.toString();
-
 		await promises.mkdir(paths.backupDir, { recursive: true });
 
 		const isExistActual = existsSync(paths.backupActual.path);

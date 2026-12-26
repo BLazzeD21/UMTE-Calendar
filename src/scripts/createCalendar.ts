@@ -4,6 +4,8 @@ import { getCalendarUrl } from "@/config";
 
 import { backup, generateCalendar } from "@/scripts";
 
+import { normalizeCalendarStamps } from "@/utils/ics/normalizeCalendarStamps";
+
 import { ClassSchedule, GroupContext } from "@/types";
 
 import { lexicon } from "@/lexicon";
@@ -21,12 +23,13 @@ export const createCalendar = async (
 		return;
 	}
 
-	await promises.writeFile(paths.calendar, calendar.toString(), "utf-8");
+	const content = normalizeCalendarStamps(calendar.toString());
+	await promises.writeFile(paths.calendar, content, "utf-8");
 
 	log.info(lexicon.log.newCalendarEvents(schedule.length));
 	log.info(lexicon.log.newCalendarCreated);
 
-	await backup(calendar, paths, log);
+	await backup(content, paths, log);
 
 	if (bot && group.chatId) {
 		const message = lexicon.calendarCreatedMessage(getCalendarUrl(group.id));
